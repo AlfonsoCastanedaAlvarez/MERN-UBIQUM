@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "concurrently \"nodemon backend/server.js\" \"npm start --prefix frontend\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "react-bootstrap/Button";
+import { Link } from "react-router-dom";
 
 function Landing() {
   return (
@@ -7,9 +8,12 @@ function Landing() {
       <h1>Travel App</h1>
       <p>Welcome to the landing page</p>
 
-      <Button variant="primary">
-        Start
-      </Button>
+      <Link to="/cities">
+        <Button variant="primary">
+          Start
+        </Button>
+      </Link>
+      
     </div>
   );
 }
