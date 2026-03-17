@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import "./Estilos.css";
+import { Link } from "react-router-dom";
 
 function Cities() {
 
@@ -19,23 +21,34 @@ function Cities() {
   );
 
   return (
-    <div>
-      <h1>Cities</h1>
+    <div className="contenedorCities">
+
+      <h1 className="titulo">Cities</h1>
 
       <input
+        className="input-busqueda"
         type="text"
-        placeholder="Filter cities..."
+        placeholder="Search cities..."
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
       />
 
-      <ul>
+      <div className="lista-ciudades">
         {filteredCities.map(city => (
-          <li key={city._id}>
-            {city.name} - {city.country}
-          </li>
+          <div key={city._id}>
+            <h2>{city.name}</h2>
+            <p>{city.country}</p>
+          </div>
         ))}
-      </ul>
+      </div>
+
+      <Link to="/">
+        <img
+            src="/imagenes/homeIcon.png"
+            alt="Go to cities"
+            className="boton-imagen"
+        />
+      </Link>
 
     </div>
   );
